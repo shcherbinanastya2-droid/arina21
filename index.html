@@ -13,7 +13,7 @@
   .cover { border: 2px solid #d4af37; }
   .title { font-size: 2.5rem; letter-spacing: 4px; font-weight: bold; }
   .sub { font-size: 0.8rem; letter-spacing: 2px; color: #b8860b; margin-bottom: 14px; text-transform: uppercase; }
-  img.main-img { width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block; }
+  img.main-img { width: 100%; height: 370px; object-fit: cover; object-position: top center; border-radius: 12px; display: block; }
   .badge { background: rgba(255,250,248,0.92); border: 1px solid #d4af37; border-radius: 10px; padding: 10px; margin-top: -45px; position: relative; margin-left: 10px; margin-right: 10px; font-style: italic; font-size: 0.9rem; }
   .vinyl { display: flex; align-items: center; justify-content: space-between; background: #fffaf8; border: 1px solid #e6c7be; border-radius: 50px; padding: 10px 16px; margin-bottom: 22px; }
   .disc { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #d4af37 20%, #2c1e20 22%, #1a1112 100%); }
@@ -28,7 +28,7 @@
   .arrow { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid #b8860b; z-index: 5; }
   #w-img { width: 100%; height: 100%; border-radius: 50%; border: 3px solid #d4af37; transition: transform 3.5s ease-out; background: conic-gradient(#f5d5ce 0 60deg, #fff 60deg 120deg, #eac0b7 120deg 180deg, #fdf2ef 180deg 240deg, #e2b1a6 240deg 300deg, #f9e6e1 300deg 360deg); display: flex; align-items: center; justify-content: center; font-weight: bold; color: #8c4a50; }
   .res { margin-top: 12px; padding: 12px; background: #fdf2ef; border: 1px dashed #d4af37; border-radius: 12px; font-weight: bold; color: #8c4a50; display: none; }
-  .scratch-box { position: relative; width: 100%; height: 320px; border-radius: 14px; overflow: hidden; border: 2px solid #d4af37; margin: 12px 0; }
+  .scratch-box { position: relative; width: 100%; height: 340px; border-radius: 14px; overflow: hidden; border: 2px solid #d4af37; margin: 12px 0; }
   .cover-gold { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #e5c158, #b8860b); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; transition: opacity 0.8s; cursor: pointer; }
   .q-btn { display: block; width: 100%; text-align: left; background: #fdf6f4; border: 1px solid #e6c7be; border-radius: 12px; padding: 10px 14px; margin: 8px 0; font-size: 0.9rem; color: #3d2c2e; cursor: pointer; }
   .ans { color: #9c4f56; font-weight: bold; font-size: 0.88rem; min-height: 20px; margin-bottom: 10px; }
@@ -57,10 +57,10 @@
     <div class="slide active"><img class="main-img" src="IMG_20261129_180902.jpg"><div class="cap">Архивы, которые мы заслужили: молодость и стиль ✨</div></div>
     <div class="slide"><img class="main-img" src="IMG_20261129_180855.jpg"><div class="cap">Барби на максималках: образ, который не забыть 💖</div></div>
     <div class="slide"><img class="main-img" src="IMG_20261129_180847.jpg"><div class="cap">Самые милые малышки у фонтана — с этого всё начиналось 🤍</div></div>
-    <div class="slide"><img class="main-img" src="IMG_20261129_180817.jpg"><div class="cap">Домашний вайб: когда собрались все и начался движ 🤪</div></div>
-    <div class="slide"><img class="main-img" src="IMG_20261129_180824.jpg"><div class="cap">Наш первый банкет: пьём «Чудо» за будущее 21-летие 🥂</div></div>
-    <div class="slide"><img class="main-img" src="IMG_20261129_180840.jpg"><div class="cap">Когда на голове свой собственный вайб, а в душе мультик ✨</div></div>
-    <div class="slide"><img class="main-img" src="IMG_20261129_180807.jpg"><div class="cap">Тот самый взгляд, когда сестра опять заставляет фоткаться 💅</div></div>
+    <div class="slide"><img class="main-img" src="IMG_20261129_180840.jpg"><div class="cap">Наш первый банкет: пьём «Чудо» за будущее 21-летие 🥂</div></div>
+    <div class="slide"><img class="main-img" src="IMG_20261129_180824.jpg"><div class="cap">Домашний вайб: когда собрались все и начался движ 🤪</div></div>
+    <div class="slide"><img class="main-img" src="IMG_20261129_180817.jpg"><div class="cap">Тот самый взгляд, когда сестра опять заставляет фоткаться 💅</div></div>
+    <div class="slide"><img class="main-img" src="IMG_20261129_180759.jpg"><div class="cap">Когда на голове свой собственный вайб, а в душе мультик ✨</div></div>
     <button class="btn sans" style="margin-top:14px;" onclick="var s=document.querySelectorAll('.slide');for(var i=0;i<s.length;i++){if(s[i].classList.contains('active')){s[i].classList.remove('active');s[(i+1)%s.length].classList.add('active');break;}}">Следующий кадр →</button>
   </div>
 
@@ -76,7 +76,7 @@
     <div class="sub sans">Рубрика III • Секретный кадр</div>
     <h2>Нажми, чтобы открыть</h2>
     <div class="scratch-box">
-      <img class="main-img" style="height:100%;" src="IMG_20261129_180759.jpg">
+      <img class="main-img" style="height:100%;" src="IMG_20261129_180807.jpg">
       <div class="cover-gold sans" onclick="this.style.opacity='0';this.style.pointerEvents='none';">✨ Нажми на золотую карту ✨</div>
     </div>
     <div class="cap">«Эксклюзив: главная королева вечеринки ушла в спящий режим 😴💖»</div>
@@ -108,5 +108,4 @@
     <div class="sub sans">Письмо от редакции</div>
     <h2 style="margin-bottom:12px;">С 21-летием, любимая сестра!</h2>
     <img class="main-img" src="IMG_20261129_180749.jpg" style="margin-bottom:14px;">
-    <p style="font-style:italic; line-height:1.6; margin-bottom:14px;">Арина, с твоим днём! 21 год — это невероятно красивая глава жизни. Желаю тебе внутренней гармонии, вдохновения в каждом дне, исполнения самых смелых желаний и людей рядом, которые будут ценить тебя так же сильно, как я.<br><br>Помни, что я всегда на твоей стороне, всегда готова поддержать, выслушать и посмеяться вместе до слёз. Будь счастлива! 🥂✨</p>
     
