@@ -3,117 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARINA • 21 | Special Edition</title>
+<title>ARINA • 21</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: linear-gradient(180deg, #fdf6f3 0%, #f7e4df 50%, #f2d5ce 100%); color: #3d2c2e; font-family: 'Georgia', serif; min-height: 100vh; padding: 24px 16px 90px; overflow-x: hidden; }
-  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  .container { max-width: 440px; margin: 0 auto; }
-  .magazine-cover { position: relative; background: #fffaf8; border: 2px solid #d4af37; border-radius: 20px; padding: 20px 16px; box-shadow: 0 15px 35px rgba(138, 92, 98, 0.15); text-align: center; margin-bottom: 28px; }
-  .mag-top { display: flex; justify-content: space-between; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: #9e767b; margin-bottom: 6px; }
-  .mag-title { font-size: 2.7rem; letter-spacing: 5px; font-weight: 700; color: #2c1e20; line-height: 1; margin-bottom: 4px; }
-  .mag-sub { font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: #b8860b; margin-bottom: 16px; }
-  .cover-photo-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid #e6c7be; }
-  .cover-photo-wrap img { width: 100%; height: 390px; object-fit: cover; display: block; }
-  .cover-badge { position: absolute; bottom: 14px; left: 14px; right: 14px; background: rgba(255, 250, 248, 0.92); padding: 12px; border-radius: 12px; border: 1px solid #d4af37; }
-  .cover-badge p { font-size: 0.9rem; color: #4a3538; font-style: italic; }
-  .vinyl-box { display: flex; align-items: center; justify-content: space-between; background: #fffaf8; border: 1px solid #e6c7be; border-radius: 50px; padding: 10px 18px 10px 12px; margin-bottom: 28px; box-shadow: 0 8px 20px rgba(138, 92, 98, 0.1); }
-  .vinyl-disc { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #d4af37 18%, #2c1e20 20%, #1a1112 55%, #3d2c2e 57%, #1a1112 100%); flex-shrink: 0; }
-  .spinning { animation: spin 4s linear infinite; }
-  @keyframes spin { 100% { transform: rotate(360deg); } }
-  .vinyl-info { text-align: left; flex: 1; margin: 0 12px; }
-  .vinyl-info div:first-child { font-size: 0.9rem; font-weight: 700; color: #2c1e20; }
-  .vinyl-info div:last-child { font-size: 0.78rem; color: #9e767b; }
-  .play-pill { background: linear-gradient(135deg, #d89a9e, #c47d82); color: #fff; border: none; border-radius: 30px; padding: 9px 16px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
-  .section { background: #fffaf8; border: 1px solid #ebd1ca; border-radius: 22px; padding: 24px 18px; margin-bottom: 26px; box-shadow: 0 10px 28px rgba(138, 92, 98, 0.1); text-align: center; }
-  .sec-tag { font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; color: #b8860b; margin-bottom: 6px; }
-  .sec-title { font-size: 1.45rem; color: #2c1e20; margin-bottom: 8px; }
-  .sec-desc { font-size: 0.9rem; color: #7d5d61; margin-bottom: 18px; line-height: 1.45; }
-  .deck-wrap { position: relative; width: 100%; height: 405px; margin-bottom: 14px; }
-  .photo-card { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #fff; border-radius: 16px; padding: 10px 10px 14px; box-shadow: 0 10px 25px rgba(92, 60, 65, 0.16); border: 1px solid #f0dcd6; transition: transform 0.35s ease, opacity 0.35s ease; display: flex; flex-direction: column; }
-  .photo-card img { width: 100%; height: 310px; object-fit: cover; border-radius: 10px; }
-  .photo-card .p-cap { margin-top: 10px; font-size: 0.92rem; color: #3d2c2e; font-style: italic; line-height: 1.35; }
-  .deck-controls { display: flex; justify-content: center; gap: 12px; align-items: center; }
-  .btn-soft { background: #f5e1dc; color: #4a3538; border: 1px solid #e0bfb7; padding: 10px 20px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
-  .btn-gold { background: linear-gradient(135deg, #d4af37, #b8860b); color: #fff; border: none; padding: 13px 24px; border-radius: 30px; font-size: 0.95rem; font-weight: 600; cursor: pointer; width: 100%; box-shadow: 0 6px 16px rgba(184, 134, 11, 0.25); }
-  .wheel-container { position: relative; width: 260px; height: 260px; margin: 0 auto 18px; }
-  .wheel-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 22px solid #b8860b; z-index: 10; }
-  #wheel-canvas { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #d4af37; transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
-  .result-banner { margin-top: 14px; padding: 14px; background: #fdf2ef; border: 1px dashed #d4af37; border-radius: 14px; font-weight: 600; color: #8c4a50; display: none; }
-  .scratch-wrap { position: relative; width: 100%; height: 340px; border-radius: 16px; overflow: hidden; border: 2px solid #d4af37; margin: 0 auto 12px; user-select: none; touch-action: none; }
-  .scratch-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  #scratch-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: pointer; }
-  .scratch-cap { font-size: 0.92rem; color: #5c3d41; font-style: italic; }
-  .quiz-q { font-size: 1.05rem; font-weight: 700; color: #2c1e20; margin-bottom: 14px; }
-  .quiz-opt { display: block; width: 100%; text-align: left; background: #fdf6f4; border: 1px solid #e6c7be; border-radius: 14px; padding: 12px 16px; margin-bottom: 10px; font-size: 0.92rem; color: #3d2c2e; cursor: pointer; }
-  .quiz-opt:active { background: #f2d5ce; }
-  .quiz-reply { font-size: 0.9rem; color: #9c4f56; font-weight: 600; margin-top: 8px; min-height: 22px; }
-  .final-photo { width: 100%; height: 330px; object-fit: cover; border-radius: 14px; margin-bottom: 16px; border: 1px solid #e6c7be; }
-  .letter-text { font-size: 1rem; line-height: 1.65; color: #3d2c2e; font-style: italic; margin-bottom: 16px; }
-  .letter-sign { font-weight: 700; color: #b8860b; font-size: 1.05rem; }
+  body { background: linear-gradient(180deg, #fdf6f3, #f7e4df, #f2d5ce); color: #3d2c2e; font-family: Georgia, serif; padding: 20px 14px 80px; }
+  .sans { font-family: sans-serif; }
+  .box { max-width: 430px; margin: 0 auto; }
+  .card { background: #fffaf8; border: 1px solid #ebd1ca; border-radius: 20px; padding: 20px 16px; margin-bottom: 22px; text-align: center; box-shadow: 0 8px 20px rgba(138,92,98,0.1); }
+  .cover { border: 2px solid #d4af37; }
+  .title { font-size: 2.5rem; letter-spacing: 4px; font-weight: bold; }
+  .sub { font-size: 0.8rem; letter-spacing: 2px; color: #b8860b; margin-bottom: 14px; text-transform: uppercase; }
+  img.main-img { width: 100%; height: 360px; object-fit: cover; border-radius: 12px; display: block; }
+  .badge { background: rgba(255,250,248,0.92); border: 1px solid #d4af37; border-radius: 10px; padding: 10px; margin-top: -45px; position: relative; margin-left: 10px; margin-right: 10px; font-style: italic; font-size: 0.9rem; }
+  .vinyl { display: flex; align-items: center; justify-content: space-between; background: #fffaf8; border: 1px solid #e6c7be; border-radius: 50px; padding: 10px 16px; margin-bottom: 22px; }
+  .disc { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #d4af37 20%, #2c1e20 22%, #1a1112 100%); }
+  .spin { animation: sp 4s linear infinite; }
+  @keyframes sp { 100% { transform: rotate(360deg); } }
+  .btn { background: linear-gradient(135deg, #d4af37, #b8860b); color: #fff; border: none; border-radius: 30px; padding: 12px 22px; font-size: 0.95rem; font-weight: bold; cursor: pointer; width: 100%; }
+  .btn-sm { background: #d89a9e; color: #fff; border: none; border-radius: 25px; padding: 8px 16px; font-weight: bold; cursor: pointer; }
+  .slide { display: none; }
+  .slide.active { display: block; }
+  .cap { margin-top: 10px; font-style: italic; font-size: 0.92rem; }
+  .wheel-wrap { position: relative; width: 240px; height: 240px; margin: 14px auto; }
+  .arrow { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 18px solid #b8860b; z-index: 5; }
+  #w-img { width: 100%; height: 100%; border-radius: 50%; border: 3px solid #d4af37; transition: transform 3.5s ease-out; background: conic-gradient(#f5d5ce 0 60deg, #fff 60deg 120deg, #eac0b7 120deg 180deg, #fdf2ef 180deg 240deg, #e2b1a6 240deg 300deg, #f9e6e1 300deg 360deg); display: flex; align-items: center; justify-content: center; font-weight: bold; color: #8c4a50; }
+  .res { margin-top: 12px; padding: 12px; background: #fdf2ef; border: 1px dashed #d4af37; border-radius: 12px; font-weight: bold; color: #8c4a50; display: none; }
+  .scratch-box { position: relative; width: 100%; height: 320px; border-radius: 14px; overflow: hidden; border: 2px solid #d4af37; margin: 12px 0; }
+  .cover-gold { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #e5c158, #b8860b); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; transition: opacity 0.8s; cursor: pointer; }
+  .q-btn { display: block; width: 100%; text-align: left; background: #fdf6f4; border: 1px solid #e6c7be; border-radius: 12px; padding: 10px 14px; margin: 8px 0; font-size: 0.9rem; color: #3d2c2e; cursor: pointer; }
+  .ans { color: #9c4f56; font-weight: bold; font-size: 0.88rem; min-height: 20px; margin-bottom: 10px; }
 </style>
 </head>
 <body>
-<audio id="bg-music" preload="auto" loop>
-  <source src="Танцы%20Минус%20Половинка%20(1).m4a" type="audio/mp4">
-  <source src="Танцы Минус Половинка (1).m4a" type="audio/aac">
-</audio>
-<div class="container">
-  <div class="magazine-cover">
-    <div class="mag-top sans"><span>Special Issue</span><span>27 January</span></div>
-    <div class="mag-title">ARINA</div>
-    <div class="mag-sub sans">The 21st Edition • Limited</div>
-    <div class="cover-photo-wrap">
-      <img src="IMG_20261129_180832.jpg" alt="Арина">
-      <div class="cover-badge"><p>«Настоящая модель с обложки — красота в чистом виде 👑»</p></div>
-    </div>
+<audio id="au" src="Танцы%20Минус%20Половинка%20(1).m4a" loop></audio>
+<div class="box">
+  <div class="card cover">
+    <div class="sub sans">Special Issue • 27 January</div>
+    <div class="title">ARINA</div>
+    <div class="sub sans">The 21st Edition</div>
+    <img class="main-img" src="IMG_20261129_180832.jpg">
+    <div class="badge">«Настоящая модель с обложки — красота в чистом виде 👑»</div>
   </div>
-  <div class="vinyl-box sans">
-    <div class="vinyl-disc" id="disc"></div>
-    <div class="vinyl-info"><div>Саундтрек выпуска</div><div>Танцы Минус — Половинка</div></div>
-    <button type="button" class="play-pill" onclick="toggleAudio()">▶ Play</button>
+
+  <div class="vinyl sans">
+    <div class="disc" id="dc"></div>
+    <div style="text-align:left; flex:1; margin-left:12px;"><b>Саундтрек выпуска</b><br><small>Танцы Минус — Половинка</small></div>
+    <button class="btn-sm" id="pbtn" onclick="var a=document.getElementById('au'),d=document.getElementById('dc');if(a.paused){a.play();this.textContent='⏸ Pause';d.classList.add('spin');}else{a.pause();this.textContent='▶ Play';d.classList.remove('spin');}">▶ Play</button>
   </div>
-  <div class="section">
-    <div class="sec-tag sans">Рубрика I • Архив</div>
-    <h2 class="sec-title">Моменты вне времени</h2>
-    <p class="sec-desc sans">Листай карточки, чтобы посмотреть все архивы</p>
-    <div class="deck-wrap" id="deck">
-      <div class="photo-card"><img src="IMG_20261129_180902.jpg" alt="1"><div class="p-cap">Архивы, которые мы заслужили: молодость и стиль ✨</div></div>
-      <div class="photo-card"><img src="IMG_20261129_180855.jpg" alt="2"><div class="p-cap">Барби на максималках: образ, который не забыть 💖</div></div>
-      <div class="photo-card"><img src="IMG_20261129_180847.jpg" alt="3"><div class="p-cap">Самые милые малышки у фонтана — с этого всё начиналось 🤍</div></div>
-      <div class="photo-card"><img src="IMG_20261129_180817.jpg" alt="4"><div class="p-cap">Домашний вайб: когда собрались все и начался движ 🤪</div></div>
-      <div class="photo-card"><img src="IMG_20261129_180824.jpg" alt="5"><div class="p-cap">Наш первый банкет: пьём «Чудо» за будущее 21-летие 🥂</div></div>
-      <div class="photo-card"><img src="IMG_20261129_180840.jpg" alt="6"><div class="p-cap">Когда на голове свой собственный вайб, а в душе мультик ✨</div></div>
-      <div class="photo-card"><img src="IMG_20261129_180807.jpg" alt="7"><div class="p-cap">Тот самый взгляд, когда сестра опять заставляет фоткаться 💅</div></div>
-    </div>
-    <div class="deck-controls sans">
-      <span id="card-counter" style="font-size:0.85rem; color:#9e767b;">Кадр 1 из 7</span>
-      <button type="button" class="btn-soft" onclick="nextCard()">Следующий кадр →</button>
-    </div>
+
+  <div class="card">
+    <div class="sub sans">Рубрика I • Архив</div>
+    <h2 style="margin-bottom:12px;">Моменты вне времени</h2>
+    <div class="slide active"><img class="main-img" src="IMG_20261129_180902.jpg"><div class="cap">Архивы, которые мы заслужили: молодость и стиль ✨</div></div>
+    <div class="slide"><img class="main-img" src="IMG_20261129_180855.jpg"><div class="cap">Барби на максималках: образ, который не забыть 💖</div></div>
+    <div class="slide"><img class="main-img" src="IMG_20261129_180847.jpg"><div class="cap">Самые милые малышки у фонтана — с этого всё начиналось 🤍</div></div>
+    <div class="slide"><img class="main-img" src="IMG_20261129_180817.jpg"><div class="cap">Домашний вайб: когда собрались все и начался движ 🤪</div></div>
+    <div class="slide"><img class="main-img" src="IMG_20261129_180824.jpg"><div class="cap">Наш первый банкет: пьём «Чудо» за будущее 21-летие 🥂</div></div>
+    <div class="slide"><img class="main-img" src="IMG_20261129_180840.jpg"><div class="cap">Когда на голове свой собственный вайб, а в душе мультик ✨</div></div>
+    <div class="slide"><img class="main-img" src="IMG_20261129_180807.jpg"><div class="cap">Тот самый взгляд, когда сестра опять заставляет фоткаться 💅</div></div>
+    <button class="btn sans" style="margin-top:14px;" onclick="var s=document.querySelectorAll('.slide');for(var i=0;i<s.length;i++){if(s[i].classList.contains('active')){s[i].classList.remove('active');s[(i+1)%s.length].classList.add('active');break;}}">Следующий кадр →</button>
   </div>
-  <div class="section">
-    <div class="sec-tag sans">Рубрика II • Интерактив</div>
-    <h2 class="sec-title">Колесо сюрпризов от сестры</h2>
-    <p class="sec-desc sans">Крути колесо, скринь выпавший приз и кидай мне в личку!</p>
-    <div class="wheel-container">
-      <div class="wheel-pointer"></div>
-      <canvas id="wheel-canvas" width="260" height="260"></canvas>
-    </div>
-    <button type="button" class="btn-gold sans" onclick="spinWheel()">Крутить колесо ✨</button>
-    <div class="result-banner sans" id="wheel-result"></div>
+
+  <div class="card sans">
+    <div class="sub">Рубрика II • Сюрприз</div>
+    <h2 style="font-family:Georgia,serif;">Колесо призов от сестры</h2>
+    <div class="wheel-wrap"><div class="arrow"></div><div id="w-img">21+</div></div>
+    <button class="btn" onclick="var p=['Спеть песню в ГС 🎤','Эксклюзив фото 📸','ГС с любовью 💛','Кружочек с рожицей 🤪','Комплимент дня ✨','Секретный мем 🔥'];var w=document.getElementById('w-img'),r=document.getElementById('wres');w.style.transform='rotate('+(Math.floor(Math.random()*360)+1440)+'deg)';r.style.display='none';setTimeout(function(){r.textContent='Твой приз: '+p[Math.floor(Math.random()*p.length)]+' — скринь и кидай мне!';r.style.display='block';},3600);">Крутить колесо ✨</button>
+    <div class="res" id="wres"></div>
   </div>
-  <div class="section">
-    <div class="sec-tag sans">Рубрика III • Секретный кадр</div>
-    <h2 class="sec-title">Сотри золотой слой</h2>
-    <p class="sec-desc sans">Потри пальцем по золотой карточке, чтобы открыть эксклюзивное фото</p>
-    <div class="scratch-wrap" id="scratch-box">
-      <img src="IMG_20261129_180759.jpg" alt="Секретное фото">
-      <canvas id="scratch-canvas"></canvas>
+
+  <div class="card">
+    <div class="sub sans">Рубрика III • Секретный кадр</div>
+    <h2>Нажми, чтобы открыть</h2>
+    <div class="scratch-box">
+      <img class="main-img" style="height:100%;" src="IMG_20261129_180759.jpg">
+      <div class="cover-gold sans" onclick="this.style.opacity='0';this.style.pointerEvents='none';">✨ Нажми на золотую карту ✨</div>
     </div>
-    <div class="scratch-cap">«Эксклюзив: главная королева вечеринки ушла в спящий режим 😴💖»</div>
+    <div class="cap">«Эксклюзив: главная королева вечеринки ушла в спящий режим 😴💖»</div>
   </div>
-  <div class="section">
-    <div class="sec-tag sans">Рубрика IV • Блиц-опрос</div>
-    <h2 class="sec-title">Насколько ты настоящая Арина?</h2>
-    <p class="sec-desc sans">Выбирай вариант, который подходит больше всего</p>
+
+  <div class="card sans" style="text-align:left;">
+    <div class="sub" style="text-align:center;">Рубрика IV • Блиц-опрос</div>
+    <h2 style="font-family:Georgia,serif; text-align:center; margin-bottom:12px;">Насколько ты настоящая Арина?</h2>
+    <b>1. Главный секрет кулинарных шедевров Арины?</b>
+    <button class="q-btn" onclick="document.getElementById('a1').textContent='Истинный талант не терпит суеты!'">Готовить строго по настроению (раз в полгода) ✨</button>
+    <button class="q-btn" onclick="document.getElementById('a1').textContent='Авторская кухня — это про тебя!'">Импровизация: закинуть всё, что есть в холодильнике 🥗</button>
+    <button class="q-btn" onclick="document.getElementById('a1').textContent='Прирождённый шеф-повар!'">Идеально руководить на кухне, пока готовят другие 👑</button>
+    <div class="ans" id="a1"></div>
+
+    <b>2. Главный план на 21 год?</b>
+    <button class="q-btn" onclick="document.getElementById('a2').textContent='Поддерживаю на все 100%!'">Стать миллионершей и красиво отдыхать 💅</button>
+    <button class="q-btn" onclick="document.getElementById('a2').textContent='Здоровый сон — залог красоты!'">Высыпаться по 12 часов в сутки 😴</button>
+    <button class="q-btn" onclick="document.getElementById('a2').textContent='Лучший план из всех возможных!'">Наводить суету вместе с сестрой ⚡</button>
+    <div class="ans" id="a2"></div>
+
+    <b>3. Кто самый крутой человек в жизни Арины?</b>
+    <button class="q-btn" onclick="document.getElementById('a3').textContent='Верный ответ с первой секунды!'">Моя любимая сестра 👑</button>
+    <button class="q-btn" onclick="document.getElementById('a3').textContent='Тут даже спорить бесполезно!'">Естественно, сестра ✨</button>
+    <button class="q-btn" onclick="document.getElementById('a3').textContent='100 из 100, ты прошла тест!'">Без вариантов — сестра 💖</button>
+    <div class="ans" id="a3"></div>
+  </div>
+
+  <div class="card">
+    <div class="sub sans">Письмо от редакции</div>
+    <h2 style="margin-bottom:12px;">С 21-летием, любимая сестра!</h2>
+    <img class="main-img" src="IMG_20261129_180749.jpg" style="margin-bottom:14px;">
+    <p style="font-style:italic; line-height:1.6; margin-bottom:14px;">Арина, с твоим днём! 21 год — это невероятно красивая глава жизни. Желаю тебе внутренней гармонии, вдохновения в каждом дне, исполнения самых смелых желаний и людей рядом, которые будут ценить тебя так же сильно, как я.<br><br>Помни, что я всегда на твоей стороне, всегда готова поддержать, выслушать и посмеяться вместе до слёз. Будь счастлива! 🥂✨</p>
     
